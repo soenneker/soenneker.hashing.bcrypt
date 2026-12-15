@@ -57,7 +57,7 @@ public class BCryptUtilTests : HostedUnitTest
     public void Hash_ShouldThrowExceptionForNullInput()
     {
         // Arrange
-        string nullPassword = null!;
+        string nullPassword = null;
 
         // Act
         Action act = () => BCryptUtil.Hash(nullPassword);
@@ -71,7 +71,7 @@ public class BCryptUtilTests : HostedUnitTest
     {
         // Arrange
         string hash = BCryptUtil.Hash("MySecurePassword");
-        string? nullPassword = null!;
+        string? nullPassword = null;
 
         // Act
         Action act = () => BCryptUtil.Verify(nullPassword, hash);
@@ -85,7 +85,7 @@ public class BCryptUtilTests : HostedUnitTest
     {
         // Arrange
         var password = "MySecurePassword";
-        string nullHash = null!;
+        string nullHash = null;
 
         // Act
         Action act = () => BCryptUtil.Verify(password, nullHash);
